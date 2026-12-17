@@ -5,6 +5,7 @@ import com.pluralsight.northwind_traders_springboot.Services.ProductService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+
 import java.util.List;
 
 @RestController
@@ -31,6 +32,17 @@ public class ProductController {
         Product created=productService.createProduct(product);
         return ResponseEntity.ok(productService.createProduct(product));
     }
-
+    @PutMapping("/{id}")
+    public ResponseEntity<Product> updateCandidate(
+            @PathVariable Long id,
+            @RequestBody Product product) {
+        Product updated = productService.updateProduct(id, product);
+        return ResponseEntity.ok(updated);
+    }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Product> deleteProduct(@PathVariable Long id) {
+        productService.deleteProduct(id);
+        return ResponseEntity.noContent().build();
+    }
 
 }

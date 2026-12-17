@@ -4,31 +4,23 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
-
 @Entity
 @Table(name="products")
-public class Product {
 
+public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ProductID")
     private Long productId;
-
-
     @Column(name = "ProductName")
     private String name;
-
     @Column(name = "CategoryID")
     private Long categoryId;
-
-
     @Column(name = "UnitPrice")
+
     private BigDecimal price;
 
-
-    public Product(){
-
-    }
+    public Product(){}
 
     public Product(Long productId, String name, Long categoryId, BigDecimal price) {
         this.productId = productId;
