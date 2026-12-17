@@ -21,7 +21,10 @@ public class ProductService {
     }
 
     public Product getProductByID(Long id){
-        return productRepository.findById(id).orElseThrow( () -> new RuntimeException("Product not found with id: " + id));
+        return productRepository.findById(id)
+                .orElseThrow( () -> new RuntimeException("Product not found with id: " + id));
     }
+
+
 
 }
