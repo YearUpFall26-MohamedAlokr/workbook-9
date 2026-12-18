@@ -30,7 +30,7 @@ public class ProductController {
     @PostMapping
     public ResponseEntity<Product> createProduct(@RequestBody Product product){
         Product created=productService.createProduct(product);
-        return ResponseEntity.ok(productService.createProduct(product));
+        return ResponseEntity.ok(created);
     }
     @PutMapping("/{id}")
     public ResponseEntity<Product> updateCandidate(
